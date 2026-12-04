@@ -1,51 +1,25 @@
-# Environment variables and local secrets
+# 仓库根目录通用忽略规则（agent-service 子树另有自己的 .gitignore）
+
+# Node / 前端
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# 环境变量与本地密钥
 .env
 .env.*
 !.env.example
 
-# Virtual environments
+# Python 虚拟环境（若以后在根目录创建）
 .venv/
 venv/
-env/
 
-# Python bytecode and caches
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.pyre/
-.hypothesis/
-
-# Coverage and test artifacts
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-junit.xml
-
-# Build and packaging artifacts
-build/
-dist/
-*.egg-info/
-.eggs/
-*.egg
-
-# Jupyter
-.ipynb_checkpoints/
-
-# IDEs and editors
+# IDE
 .idea/
 .vscode/
-*.swp
-*.swo
 
-# Logs and runtime files
-*.log
-*.pid
-
-# Operating system files
+# 操作系统
 .DS_Store
 Thumbs.db
 Desktop.ini
