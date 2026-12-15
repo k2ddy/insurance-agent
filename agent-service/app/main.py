@@ -32,7 +32,7 @@ app = FastAPI(
 )
 
 from app.modules.product.router import router as product_router
-from app.modules.chat_threads.router import router as chat_thread_router
+from app.modules.chat_thread.router import router as chat_thread_router
 
 app.include_router(chat_thread_router)
 # 创建 app 后注册路由
