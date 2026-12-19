@@ -33,6 +33,18 @@ class DatabaseSettings(EnvSettings):
     max_overflow: int = Field(alias="DB_MAX_OVERFLOW", default=10)
     pool_recycle: int = Field(alias="DB_POOL_RECYCLE", default=1800)
 
+    @property
+    def checkpoint_url(self) -> str:
+        """psycopg 检查点连接池使用的 PostgreSQL 地址。"""
+        return PostgresDsn.build(
+            scheme="postgresql",
+            host=self.host,
+            port=self.port,
+            username=self.user,
+            password=self.password,
+            path=self.name,
+        ).encoded_string()
+
     @computed_field
     @property
     def url(self) -> str:

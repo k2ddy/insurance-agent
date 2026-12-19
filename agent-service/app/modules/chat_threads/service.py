@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from .repository import ChatThreadRepository
 from .models import ChatThread
 from uuid import UUID
-from app.modules.chat_thread.exceptions import ChatThreadNotFoundError
+from app.modules.chat_threads.exceptions import ChatThreadNotFoundError
 
 class ChatThreadService:
 
