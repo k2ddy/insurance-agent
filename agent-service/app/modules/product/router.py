@@ -10,19 +10,17 @@ from typing import Annotated
 router = APIRouter(prefix="/api/v1/products", tags=["products"])
 
 
-def get_product_service(session: AsyncSession = Depends(get_session)) -> ProductService:
-    """产品服务依赖注入。"""
+async def get_product_service(
+    session: AsyncSession = Depends(get_session),
+) -> ProductService:
     return ProductService(session)
 
 
 @router.get("", response_model=list[ProductResponse])
 async def list_products(
     category: str | None = None,
-    session: AsyncSession = Depends(get_session),
+    service: ProductService = Depends(get_product_service),
 ) -> list[ProductResponse]:
-    # 1.获取Service
-    service = ProductService(session)
-    # 2.查询并返回产品列表
     return await service.list_products(category)
 
 @router.get("/candidates", response_model=list[ProductResponse])
